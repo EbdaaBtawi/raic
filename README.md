@@ -1,11 +1,13 @@
 # 🤖 RAIC Website: Robotics & AI Club
 
-**A multi-page Flask web app for the Robotics & AI Club (RAIC) at Umm Al-Qura University. It handles member registration, events, a points-and-badges leaderboard, feedback, and built-in site analytics.**
+**A multi-page Flask web app for the Robotics & AI Club (RAIC) at Umm Al-Qura University. It handles member registration, events, attendance points and badges, feedback, and web analytics.**
+
+> Team project for the Web Analytics course, Department of Data Science, Umm Al-Qura University.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
-![PythonAnywhere](https://img.shields.io/badge/Deployed_on-PythonAnywhere-1D9FD7)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Google Analytics](https://img.shields.io/badge/Google_Analytics-E37400?logo=googleanalytics&logoColor=white)
 
 ## Features
 
@@ -19,8 +21,8 @@
 | **Feedback** | A rating and comment form for members and visitors |
 | **Admin panel** | Password-protected Flask-Admin dashboard to manage members, events, feedback and achievements |
 
-### Built-in web analytics
-The site tracks its own usage and serves it as JSON at `/api/analytics`:
+### Web analytics
+The site is connected to **Google Analytics (GA4)** with custom events. It also tracks its own usage and serves it as JSON at `/api/analytics`:
 - Page views per page and average time on page
 - Bounce rate, based on single-page sessions
 - Goal conversions, such as completed registrations
@@ -28,10 +30,19 @@ The site tracks its own usage and serves it as JSON at `/api/analytics`:
 - Members grouped by interest and academic year
 
 ## Tech stack
-- **Backend:** Flask, Flask-SQLAlchemy, SQLite
+- **Backend:** Flask, Flask-SQLAlchemy, MySQL (SQLite for local runs)
 - **Admin:** Flask-Admin
 - **Frontend:** Jinja2 templates, CSS and vanilla JavaScript, with fetch-based forms and analytics tracking
-- **Hosting:** PythonAnywhere
+- **Analytics:** Google Analytics (GA4) and a custom analytics API
+- **Hosting:** PythonAnywhere. The live site is offline now that the free hosting period has ended.
+
+## My contribution
+I developed the **backend**:
+- Flask app and database models
+- Member registration with validation
+- Notifications
+- Attendance points and badges
+- **Google Analytics** integration
 
 ## Project structure
 ```
@@ -46,4 +57,4 @@ static/main.js      # form handling and page analytics
 pip install Flask Flask-SQLAlchemy Flask-Admin Flask-Babel
 python app.py
 ```
-The SQLite database is created automatically and filled with sample events and achievements on first run.
+For local runs, the app uses SQLite. The database is created automatically and filled with sample events and achievements on first run.
